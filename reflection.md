@@ -11,7 +11,7 @@ Backend Developer + Booking Agent Engineer. Phụ trách phát triển VinmecBoo
 
 ## 3. SPEC mạnh/yếu
 - Mạnh nhất: error handling — code xử lý được khi file dữ liệu thiếu, lịch bác sĩ chưa có, hoặc chuyên khoa không tìm thấy. Fallback logic an toàn.
-- Yếu nhất: matching chuyên khoa - dùng fuzzy match nhưng đôi khi vẫn không chính xác nếu tên chuyên khoa bị viết sai gần. Cần improved NER model hoặc validation from medical_knowledge_base trước khi đưa ra gợi ý.
+- Yếu nhất: matching chuyên khoa - dùng fuzzy match nhưng đôi khi vẫn không chính xác nếu tên chuyên khoa bị viết sai gần. Cần nâng cấp NER model hoặc validation from medical_knowledge_base trước khi đưa ra gợi ý.
 
 ## 4. Đóng góp khác
 - Debug integration giữa Agent 1 (diagnosis) và Agent 2 (booking): xử lý mismatch khi Agent 1 gợi ý khoa "Phụ Khoa" mà data chỉ có "Phụ Sản Ngoại"
@@ -19,14 +19,14 @@ Backend Developer + Booking Agent Engineer. Phụ trách phát triển VinmecBoo
 - Crawl bổ sung doctors_data.json và schedule.json để test booking flow end-to-end
 
 ## 5. Điều học được
-- State management trong multi-turn conversation phức tạp hơn tưởng tượng. Ban đầu test từng endpoint riêng lẻ OK, nhưng khi combine Agent 1 → Agent 2, nếu không giữ history + context đúng cách sẽ confuse model
-- Importance của data quality: doctors_data.json thiếu specialty_aliases khiến fuzzy match fail. After thêm aliases mapping, match accuracy tăng từ 70% → 92%
-- Real-time validation cần thiết: không thể trust blindly dữ liệu từ Agent 1, phải double-check specialty tồn tại trong doctors_data trước khi gợi ý
+- State management trong multi-turn conversation phức tạp hơn tưởng tượng. Ban đầu test từng endpoint riêng lẻ OK, nhưng khi kết hợp Agent 1 → Agent 2, nếu không giữ history + context đúng cách sẽ confuse model
+- Importance của data quality: doctors_data.json thiếu specialty_aliases khiến fuzzy match fail. Sau khi thêm aliases mapping, match accuracy tăng
+- Real-time validation cần thiết: không thể tin tưởng tất cả dữ liệu từ Agent 1, phải double-check specialty tồn tại trong doctors_data trước khi gợi ý
 
 ## 6. Nếu làm lại
-- Sẽ load-test booking flow từ sớm hơn (thay vì ngày 6) để catch mismatches giữa agents sớm
+- Sẽ load-test booking flow từ sớm hơn để tìm được mismatches giữa agents sớm
 - Sẽ tạo test suite riêng cho booking logic (confirm date validation, slot availability check) trước khi merge vào main
-- Sẽ communicate chặt với team data crawling để ensure consistent naming convention (VD: "Phụ Khoa" vs "Phụ Sản" vs "Sản Phụ Khoa")
+- Sẽ giao tiếp hơn với bên data crawling để đảm bảo tên gọi thống nhất giữa các chuyên khoa (VD: "Phụ Khoa" vs "Phụ Sản" vs "Sản Phụ Khoa")
 
 ## 7. AI giúp gì / AI sai gì
 - **Giúp:** ChatGPT để generate matching algorithm rất hữu dụng cho fuzzy matching specialty. Claude brainstorm failure modes kỹ lưỡng (empty schedule, invalid doctor ID, specialty mismatch, time conflicts, etc.) - giúp code robust hơn từ đầu.
